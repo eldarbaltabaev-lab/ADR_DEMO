@@ -1,7 +1,7 @@
 // ui.js — общий каркас: иконки и боковое меню. Подключается первым на обеих страницах.
 // ── журнал ошибок: ошибки JavaScript и предупреждения синхронизации ──
 // на этом компьютере (localStorage, последние 60) и на сервере (таблица errlog) — их видит владелец в кабинете owner.html
-const UI_ERR_K = 'adr-err';
+const UI_ERR_K = (window.CAMP && CAMP.demo ? 'demo-' : '') + 'adr-err';   // демо — свой журнал ошибок
 function uiErrPush(kind, msg, src) {
   try {
     const L = JSON.parse(localStorage.getItem(UI_ERR_K) || '[]');

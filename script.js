@@ -2384,7 +2384,7 @@ const ACT_PART = 2500;
 function actIdb(val) {
   return new Promise((res) => {
     try {
-      const rq = indexedDB.open('adr-act', 1);
+      const rq = indexedDB.open(CAMP.demo ? 'demo-adr-act' : 'adr-act', 1);   // демо — своё хранилище: адрес сайта общий с рабочим
       rq.onupgradeneeded = () => rq.result.createObjectStore('kv');
       rq.onerror = () => res(null);
       rq.onsuccess = () => {

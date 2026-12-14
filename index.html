@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Демо · Turan Camp — Проживание</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap&subset=cyrillic" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.4.0/exceljs.min.js"></script>
+<script>window.CAMP_DEMO = 1;</script>
+<script src="camp.js?v=97"></script>
+<link rel="stylesheet" href="styles.css?v=97">
+<link rel="icon" type="image/png" href="favicon.png">
+</head>
+<body data-page="main">
+
+<aside id="side"></aside>
+<script src="ui.js?v=97"></script>
+<script src="config.js?v=97"></script>
+<script src="demo.js?v=97"></script>
+
+<div class="app">
+  <header class="top">
+    <div class="ttl"><h1 id="ptitle">Дашборд</h1><p id="psub"></p></div>
+    <div class="srch"><svg class="i sm" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+      <input id="q" placeholder="Поиск: ФИО, таб. №, комната…" oninput="S.q=this.value;window.qAt=Date.now();clearTimeout(window.qT);window.qT=setTimeout(()=>go('board'),250)">
+      <button class="q-x ro-ok" type="button" title="Очистить поиск" onclick="uiNav('board')"><svg class="i sm" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <span class="ro-tag" title="Можно смотреть, комментировать комнаты и писать сообщения">Только просмотр</span>
+    <button id="msg-btn" class="b ic ro-ok msgb" onclick="openMsgs()" title="Сообщения"></button>
+    <div id="stats"></div>
+  </header>
+  <div id="tabs"></div>
+  <main id="main"></main>
+</div>
+
+<div id="ov" onclick="if(event.target===this)closeM()"><div id="md"></div></div>
+<div id="toast"></div>
+<script src="script.js?v=97"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="sync.js?v=97"></script>
+</body>
+</html>
